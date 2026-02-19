@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Search, MapPin, Calendar, Users, Star, ArrowRight, Globe, Shield, Clock, Menu, X } from 'lucide-react';
 
 export default function TravelBookingLanding() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('flights');
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,36 +15,6 @@ export default function TravelBookingLanding() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const destinations = [
-    {
-      name: 'Santorini',
-      country: 'Greece',
-      price: '$899',
-      image: 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&h=600&fit=crop',
-      rating: 4.9
-    },
-    {
-      name: 'Bali',
-      country: 'Indonesia',
-      price: '$749',
-      image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&h=600&fit=crop',
-      rating: 4.8
-    },
-    {
-      name: 'Dubai',
-      country: 'UAE',
-      price: '$1,299',
-      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&h=600&fit=crop',
-      rating: 4.9
-    },
-    {
-      name: 'Maldives',
-      country: 'Indian Ocean',
-      price: '$1,499',
-      image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&h=600&fit=crop',
-      rating: 5.0
-    }
-  ];
 
   const features = [
     {
@@ -64,9 +35,9 @@ export default function TravelBookingLanding() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
+    <div id='home' className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-500 ${
+      {/* <nav className={`fixed w-full z-50 transition-all duration-500 ${
         isScrolled ? 'bg-white/95 backdrop-blur-lg shadow-xl' : 'bg-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -81,39 +52,37 @@ export default function TravelBookingLanding() {
             </div>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-8 animate-[fadeIn_0.8s_ease-out]">
-              <a href="#destinations" className="text-gray-700 hover:text-orange-600 font-semibold transition-colors">Destinations</a>
+            {/* <div className="hidden md:flex items-center space-x-8 animate-[fadeIn_0.8s_ease-out]">
+              <a href="#home" className="text-gray-700 hover:text-orange-600 font-semibold transition-colors">Home</a>
               <a href="#features" className="text-gray-700 hover:text-orange-600 font-semibold transition-colors">Features</a>
-              <a href="#deals" className="text-gray-700 hover:text-orange-600 font-semibold transition-colors">Deals</a>
-              <button className="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-full font-bold hover:shadow-2xl hover:scale-105 transition-all duration-300">
+              <Link to="/login" className="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-full font-bold hover:shadow-2xl hover:scale-105 transition-all duration-300">
                 Sign In
-              </button>
-            </div>
+              </Link>
+            </div> */}
 
             {/* Mobile Menu Button */}
-            <button 
+            {/* <button 
               className="md:hidden text-gray-700 hover:text-orange-600 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-        </div>
+        </div> */}
 
         {/* Mobile Menu */}
-        {mobileMenuOpen && (
+        {/* {mobileMenuOpen && (
           <div className="md:hidden bg-white border-t border-gray-200 animate-[slideDown_0.3s_ease-out]">
             <div className="px-4 py-4 space-y-3">
-              <a href="#destinations" className="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Destinations</a>
+              <a href="#home" className="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Home</a>
               <a href="#features" className="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Features</a>
-              <a href="#deals" className="block py-2 text-gray-700 hover:text-orange-600 font-semibold">Deals</a>
-              <button className="w-full px-6 py-2.5 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-full font-bold">
+              <Link to="/login" className="block w-full px-6 py-2.5 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-full font-bold text-center">
                 Sign In
-              </button>
+              </Link>
             </div>
           </div>
         )}
-      </nav>
+      </nav> */} 
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -137,121 +106,11 @@ export default function TravelBookingLanding() {
               Discover extraordinary destinations, unbeatable prices, and memories that last forever.
               Adventure awaits at every corner of the globe.
             </p>
-
-            {/* Search Bar */}
-            <div className="max-w-5xl mx-auto mt-12 animate-[fadeInUp_1.2s_ease-out]">
-              <div className="bg-white rounded-3xl shadow-2xl p-4 sm:p-6">
-                {/* Tabs */}
-                <div className="flex space-x-4 mb-6 border-b border-gray-200">
-                  {['flights', 'hotels', 'packages'].map((tab) => (
-                    <button
-                      key={tab}
-                      onClick={() => setActiveTab(tab)}
-                      className={`pb-3 px-4 font-bold capitalize transition-all ${
-                        activeTab === tab
-                          ? 'text-orange-600 border-b-4 border-orange-600'
-                          : 'text-gray-500 hover:text-gray-700'
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Search Form */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="relative">
-                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    <input
-                      type="text"
-                      placeholder="From where?"
-                      className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none font-semibold transition-colors"
-                    />
-                  </div>
-                  <div className="relative">
-                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    <input
-                      type="text"
-                      placeholder="Where to?"
-                      className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none font-semibold transition-colors"
-                    />
-                  </div>
-                  <div className="relative">
-                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    <input
-                      type="date"
-                      className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none font-semibold transition-colors"
-                    />
-                  </div>
-                  <div className="relative">
-                    <Users className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    <select className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none font-semibold appearance-none transition-colors">
-                      <option>1 Traveler</option>
-                      <option>2 Travelers</option>
-                      <option>3+ Travelers</option>
-                    </select>
-                  </div>
-                </div>
-
-                <button className="w-full mt-6 bg-gradient-to-r from-orange-500 to-rose-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 flex items-center justify-center space-x-2">
-                  <Search className="w-6 h-6" />
-                  <span>Search Trips</span>
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Popular Destinations */}
-      <section id="destinations" className="py-20 px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-black text-gray-900 mb-4">
-              Trending <span className="bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent">Destinations</span>
-            </h2>
-            <p className="text-xl text-gray-600 font-medium">Explore the world's most sought-after getaways</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {destinations.map((dest, index) => (
-              <div
-                key={dest.name}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 animate-[fadeInUp_0.6s_ease-out]"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={dest.image}
-                    alt={dest.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center space-x-1">
-                    <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                    <span className="font-bold text-sm">{dest.rating}</span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-black text-gray-900 mb-1">{dest.name}</h3>
-                  <p className="text-gray-600 font-semibold mb-4">{dest.country}</p>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm text-gray-500 font-semibold">Starting from</p>
-                      <p className="text-3xl font-black bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent">
-                        {dest.price}
-                      </p>
-                    </div>
-                    <button className="w-12 h-12 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-full flex items-center justify-center hover:shadow-lg hover:scale-110 transition-all duration-300">
-                      <ArrowRight className="w-5 h-5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+     
 
       {/* Features Section */}
       <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-white/50 backdrop-blur-sm">
@@ -299,9 +158,6 @@ export default function TravelBookingLanding() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="px-10 py-4 bg-white text-orange-600 rounded-full font-black text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
               Start Exploring
-            </button>
-            <button className="px-10 py-4 bg-transparent border-2 border-white text-white rounded-full font-black text-lg hover:bg-white hover:text-orange-600 transition-all duration-300">
-              View All Deals
             </button>
           </div>
         </div>
