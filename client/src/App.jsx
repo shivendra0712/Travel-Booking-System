@@ -23,7 +23,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      {user && <Navbar />}
+      <Navbar />
       <AppRoutes />
     </BrowserRouter>
   );
